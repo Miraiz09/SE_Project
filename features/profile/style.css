@@ -1,0 +1,81 @@
+/* profile • .profile-grid สำหรับข้อมูลส่วนตัวและครอบครัว ส่วน .library เป็นคลังวิตามิน
+   TODO(profile-1) เพิ่มสีและระยะข้อความผิดพลาดเฉพาะใน #personal */
+.profile-name {
+  display: flex;
+  align-items: center;
+}
+.library {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(340px, 100%), 1fr));
+  gap: var(--gap);
+  margin-top: 24px;
+}
+.library .card {
+  display: flex;
+  text-align: left;
+  align-items: stretch;
+  justify-content: start;
+  flex-direction: column;
+  gap: 17px;
+}
+.library .card > div {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.library .card h2 {
+  flex: 1;
+}
+.library .source-list {
+  margin-top: auto;
+  gap: 9px;
+}
+.source-list .photo {
+  width: 56px;
+}
+.library p {
+  font-size: 0.96rem;
+}
+.profile-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--gap);
+  align-items: start;
+}
+.profile-name {
+  gap: 17px;
+  padding-bottom: 15px;
+  border-bottom: 1px solid var(--stroke);
+}
+.profile-name h2,
+.profile-name p {
+  overflow-wrap: anywhere;
+}
+.profile-name .avatar {
+  width: 61px;
+  height: 61px;
+}
+.profile-grid .stack .list-row {
+  padding-top: 10px;
+  padding-bottom: 5px;
+}
+@media (hover: hover) {
+  .library button:hover {
+    box-shadow: 0 5px 22px #183e2910;
+  }
+}
+/* ปรับการจัดวางบนแท็บเล็ตและมือถือ */
+@media (max-width: 820px) {
+  .profile-grid {
+    grid-template-columns: 100%;
+  }
+}
+/* จอมือถือเล็ก ตรวจซ้ำที่ความกว้าง 360px และ 390px */
+@media (max-width: 620px) {
+  .profile-name {
+    gap: 12px;
+  }
+}
+.profile-name h2 {
+  overflow-wrap: anywhere;
+}

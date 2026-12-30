@@ -1,0 +1,25 @@
+name: NutriCare checks
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: ตรวจไวยากรณ์ JavaScript
+        run: |
+          for file in *.js features/*/*.js; do
+            node --check "$file"
+          done
+      - name: ทดสอบข้อมูลและการเชื่อมไฟล์
+        run: node --test tests/starter.test.cjs

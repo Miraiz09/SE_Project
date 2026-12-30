@@ -1,0 +1,271 @@
+/* diary • .meal-row บนหน้าภาพรวมและประวัติ กับ #log-form ในหน้าต่างบันทึก
+   TODO(diary-1) วางปุ่มเลือกหน่วยใกล้ .qty และเผื่อพื้นที่สำหรับจอแคบ */
+.meal-row {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  min-height: 86px;
+  padding-block: 13px;
+}
+.meals .section-head {
+  margin-bottom: 4px;
+}
+.meal-row + .meal-row {
+  border-top: 1px solid #edf1ee;
+}
+.meal-row:last-child {
+  padding-bottom: 3px;
+}
+.meal-info {
+  flex: 1;
+  text-align: left;
+  gap: 16px;
+}
+.meal-label {
+  flex: 1;
+}
+.meal-label strong {
+  font-size: 1.025rem;
+  font-weight: 700;
+  line-height: 1.45;
+  display: block;
+}
+.meal-label span {
+  display: block;
+  color: var(--muted);
+  font-size: 0.9rem;
+  font-weight: 500;
+  line-height: 1.5;
+  margin-top: 5px;
+}
+.calories {
+  font-size: 0.85rem;
+  color: var(--muted);
+  text-align: right;
+  white-space: nowrap;
+}
+.calories b {
+  font-size: 1.04rem;
+  color: var(--ink);
+  margin-right: 2px;
+}
+.meals .primary {
+  min-height: 40px;
+  font-size: 0.95rem;
+  padding: 8px 13px;
+}
+label[for='qty'] {
+  font-size: 0.94rem;
+  font-weight: 650;
+}
+.qty {
+  width: 100%;
+  min-width: 0;
+  padding: 12px 15px;
+  border: 1px solid #d6e2d9;
+  background: white;
+  border-radius: 13px;
+  min-height: 48px;
+}
+.choices,
+.qty {
+  display: flex;
+  gap: 10px;
+  margin-top: 8px;
+}
+.choices label {
+  flex: 1;
+  display: block;
+  position: relative;
+  cursor: pointer;
+}
+.choices input {
+  position: absolute;
+  opacity: 0;
+}
+.choices span {
+  display: block;
+  text-align: center;
+  border-radius: 12px;
+  border: 1px solid var(--stroke);
+  padding: 10px 2px;
+}
+.choices input:checked + span {
+  background: var(--pale);
+  border-color: var(--green);
+  color: var(--deep);
+  font-weight: 700;
+}
+.choices input:focus-visible + span {
+  outline: 2px solid var(--green);
+}
+.qty {
+  padding: 4px 6px;
+  align-items: center;
+}
+.qty input {
+  flex: 1;
+  width: 0;
+  text-align: center;
+  border: none;
+  font-weight: 700;
+  font-size: 1.14rem;
+  appearance: textfield;
+}
+.qty input::-webkit-inner-spin-button {
+  appearance: none;
+}
+.qty button {
+  background: var(--pale);
+  width: 40px;
+  height: 40px;
+  color: var(--green);
+  border-radius: 10px;
+}
+@media (hover: hover) {
+  .meal-info:hover {
+    color: var(--deep);
+  }
+  .meal-info:hover .meal-label strong {
+    color: var(--green);
+  }
+}
+@media (max-width: 1160px) {
+  .meal-info {
+    gap: 12px;
+  }
+  .meal-row {
+    gap: 15px;
+  }
+}
+@media (max-width: 1050px) {
+  .meal-info .photo {
+    width: 53px;
+  }
+  .meal-row {
+    gap: 9px;
+  }
+  .meal-label span,
+  .calories {
+    font-size: 0.81rem;
+  }
+  .meal-label strong,
+  .calories b {
+    font-size: 0.96rem;
+  }
+}
+@media (max-width: 900px) {
+  .meal-info .photo {
+    width: 44px;
+    border-radius: 12px;
+  }
+  .meal-info {
+    gap: 8px;
+  }
+  .meal-row {
+    gap: 6px;
+  }
+  .dashboard .meal-label span {
+    font-size: 0.77rem;
+  }
+}
+/* ปรับการจัดวางบนแท็บเล็ตและมือถือ */
+@media (max-width: 820px) {
+  .meal-info {
+    gap: 15px;
+  }
+  .meal-row {
+    gap: 16px;
+  }
+  .meal-info .photo {
+    width: 60px;
+  }
+  .dashboard .meal-label span,
+  .calories {
+    font-size: 0.9rem;
+  }
+  .meal-label strong,
+  .calories b {
+    font-size: 1rem;
+  }
+}
+/* จอมือถือเล็ก ตรวจซ้ำที่ความกว้าง 360px และ 390px */
+@media (max-width: 620px) {
+  .meal-info {
+    gap: 11px;
+  }
+  .meal-info .photo {
+    width: 50px;
+  }
+  .meal-row {
+    gap: 10px;
+    min-height: 78px;
+  }
+  .meals .section-head {
+    margin-bottom: 3px;
+  }
+  .meal-label strong,
+  .calories b {
+    font-size: 0.95rem;
+  }
+  .dashboard .meal-label span,
+  .meal-label span,
+  .calories {
+    font-size: 0.8rem;
+  }
+  .calories b {
+    display: block;
+    margin-right: 0;
+  }
+  .calories {
+    line-height: 1.4;
+  }
+}
+@media (max-width: 455px) {
+  .meal-info .photo {
+    width: 44px;
+  }
+  .meal-row {
+    gap: 8px;
+  }
+}
+@media (max-width: 380px) {
+  .meal-info {
+    gap: 8px;
+  }
+}
+@media (max-width: 620px) {
+  html:not([data-font-scale='normal']) .meal-info {
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+}
+@media (min-width: 901px) and (max-height: 830px) {
+  .dashboard .meals .section-head {
+    margin-bottom: 0;
+  }
+  .dashboard .meal-row {
+    min-height: 72px;
+    padding: 9px 0;
+  }
+  .dashboard .meal-row:last-child {
+    padding-bottom: 0;
+  }
+  .dashboard .meal-info .photo {
+    width: 52px;
+    border-radius: 13px;
+  }
+}
+.meal-label span,
+.meal-label strong {
+  overflow-wrap: anywhere;
+}
+.meal-label span {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.calories {
+  overflow-wrap: anywhere;
+}

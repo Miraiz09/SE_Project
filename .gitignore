@@ -1,0 +1,24 @@
+# เครื่องมือและรหัสที่ใช้เฉพาะเครื่อง
+.env
+.env.*
+*.local
+*.pem
+*.key
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
+*.log
+*.zip
+
+# ผลทดสอบและแพ็กเกจที่ติดตั้งในเครื่อง
+test-results/
+playwright-report/
+coverage/
+node_modules/
+.venv/
+venv/
+__pycache__/
+.pytest_cache/
+*.py[cod]
