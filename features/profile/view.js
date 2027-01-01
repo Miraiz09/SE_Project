@@ -11,9 +11,28 @@ const Profile = (() => {
   function personalForm(elder = false) {
     const p = elder ? {} : getCurrentUser();
     return `<form id="personal" class="stack" novalidate>
-    ${field('ชื่อ', `<input type="text" name="displayName" maxlength="60" value="${esc(p.name)}" placeholder="${elder ? 'เช่น คุณแม่ศิริพร' : 'ชื่อที่ใช้ในแอป'}">`)}
-    ${field('อายุ (ปี)', `<input type="number" min="1" max="120" inputmode="numeric" name="age" value="${esc(p.age)}" placeholder="1–120">`)}
-    ${field('เพศ', `<select name="sex"><option value="">เลือกเพศ</option><option value="male" ${p.sex === 'male' ? 'selected' : ''}>ชาย</option><option value="female" ${p.sex === 'female' ? 'selected' : ''}>หญิง</option></select>`)}
+    ${field('ชื่อ', `
+  <input type="text" name="displayName"
+    maxlength="60" value="${esc(p.name)}"
+    placeholder="${elder ? 'เช่น คุณแม่ศิริพร' : 'ชื่อที่ใช้ในแอป'}"
+    aria-describedby="name-error">
+  <p id="name-error" class="field-error"></p>
+`)}
+    ${field('อายุ (ปี)', `
+  <input type="number" min="1" max="120"
+    inputmode="numeric" name="age"
+    value="${esc(p.age)}" placeholder="1–120"
+    aria-describedby="age-error">
+  <p id="age-error" class="field-error"></p>
+`)}
+    ${field('เพศ', `
+  <select name="sex" aria-describedby="sex-error">
+    <option value="">เลือกเพศ</option>
+    <option value="male" ${p.sex === 'male' ? 'selected' : ''}>ชาย</option>
+    <option value="female" ${p.sex === 'female' ? 'selected' : ''}>หญิง</option>
+  </select>
+  <p id="sex-error" class="field-error"></p>
+`)}
     <p class="error" role="alert"></p>
     <button class="primary" type="submit">${icon(elder ? 'plus' : 'check')}${elder ? 'เพิ่มโปรไฟล์' : 'บันทึกข้อมูล'}</button>
   </form>`;
@@ -77,21 +96,47 @@ const Profile = (() => {
   }
 
   // TODO(profile-1) ลองอายุ 0 และ 121 ปี โฟกัสช่องที่ผิดก่อน return โดยไม่ล้างค่าช่องอื่น
-  function saveProfile(form) {
-    const name = form.elements.displayName.value.trim();
-    const age = Number(form.elements.age.value),
-      sex = form.elements.sex.value;
-    if (
-      !name ||
-      !Number.isInteger(age) ||
-      age < 1 ||
-      age > 120 ||
-      !['male', 'female'].includes(sex)
-    ) {
-      form.querySelector('.error').textContent =
-        'กรุณาระบุชื่อ อายุเป็นจำนวนเต็ม 1–120 ปี และเลือกเพศให้ครบถ้วน';
-      return;
+  
+    function saveProfile(form) {
+  const name = form.elements.displayName.value.trim();
+  const age = Number(form.elements.age.value);
+  const sex = form.elements.sex.value;
+
+  const nameError = form.querySelector('#name-error');
+  const ageError = form.querySelector('#age-error');
+  const sexError = form.querySelector('#sex-error');
+
+  nameError.textContent = '';
+  ageError.textContent = '';
+  sexError.textContent = '';
+
+  let firstError = null;
+
+  if (!name) {
+    nameError.textContent = 'กรุณากรอกชื่อ';
+    firstError = form.elements.displayName;
+  }
+
+  if (!Number.isInteger(age) || age < 1 || age > 120) {
+    ageError.textContent = 'กรุณากรอกอายุเป็นจำนวนเต็ม 1–120 ปี';
+
+    if (!firstError) {
+      firstError = form.elements.age;
     }
+  }
+
+  if (!['male', 'female'].includes(sex)) {
+    sexError.textContent = 'กรุณาเลือกเพศ';
+
+    if (!firstError) {
+      firstError = form.elements.sex;
+    }
+  }
+
+  if (firstError) {
+    firstError.focus();
+    return;
+  }
     // TODO(profile-2) กรณีแก้ผู้สูงอายุที่มีอยู่แล้ว ให้ตรวจเจ้าของและใช้ id เดิม
     // การเพิ่มคนใหม่เท่านั้นที่สร้างรหัสใหม่ ห้ามเขียนทับข้อมูลของเจ้าของบัญชี
     if (profileTab === 'caregiver') {
@@ -175,11 +220,36 @@ const Profile = (() => {
         vitaminQuery = event.target.value;
         $('library-results').innerHTML = libraryResults();
       };
-    if ($('personal'))
-      $('personal').onsubmit = (event) => {
-        event.preventDefault();
-        saveProfile(event.currentTarget);
-      };
+    if ($('personal')) {
+  const form = $('personal');
+
+  form.onsubmit = (event) => {
+    event.preventDefault();
+    saveProfile(event.currentTarget);
+  };
+
+  form.elements.displayName.oninput = () => {
+    if (form.elements.displayName.value.trim()) {
+      form.querySelector('#name-error').textContent = '';
+    }
+  };
+
+  form.elements.age.oninput = () => {
+    const age = Number(form.elements.age.value);
+
+    if (Number.isInteger(age) && age >= 1 && age <= 120) {
+      form.querySelector('#age-error').textContent = '';
+    }
+  };
+
+  form.elements.sex.onchange = () => {
+    const sex = form.elements.sex.value;
+
+    if (['male', 'female'].includes(sex)) {
+      form.querySelector('#sex-error').textContent = '';
+    }
+  };
+}
     if ($('us-toggle'))
       $('us-toggle').onchange = (event) => {
         state.showUsBadges = event.target.checked;
