@@ -79,3 +79,14 @@
 .profile-name h2 {
   overflow-wrap: anywhere;
 }
+/* profile-1: ข้อความแจ้งเตือนใต้ช่องกรอกข้อมูล */
+#personal .field-error {
+  color: #dc2626;
+  font-size: 14px;
+  margin: 4px 0 0;
+  line-height: 1.5;
+}
+
+#personal .field-error:empty {
+  display: none;
+}
